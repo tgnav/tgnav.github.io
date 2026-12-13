@@ -35,9 +35,11 @@ TGNAV的维护需要一定的人力物力，在此过程中离不开大家的支
 
 ### 源码使用
 
-本网站已开源，您可以下载源代码或直接fork本仓库创建副本。开源代码仅用于审查安全问题，禁止违规搭建仿冒钓鱼网站。
+本网站源代码采用 **PolyForm Noncommercial 1.0.0** 协议发布，仅限非商业用途（如安全审查、个人学习与研究），严禁用于任何商业用途及违规搭建仿冒钓鱼网站。
 
-**使用/修改网站源代码请遵守 [GPL-3.0开源协议](https://github.com/tgnav/tgnav.github.io/blob/main/LICENSE) ，感谢您的配合！**
+**使用/修改网站源代码请遵守 [PolyForm Noncommercial 1.0.0 协议](https://github.com/tgnav/tgnav.github.io/blob/main/LICENSE) ，感谢您的配合！**
+
+> Required Notice: Copyright TGNAV (https://www.tgnav.org)
 
 ### 免责声明
 
