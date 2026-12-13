@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /go/
+Disallow: /link/
 
 Sitemap: https://www.tgnav.org/sitemap.xml
