@@ -1,0 +1,17 @@
+function f(r){const t=[...r];for(let n=t.length-1;n>0;n--){const o=Math.floor(Math.random()*(n+1)),s=t[n];t[n]=t[o],t[o]=s}return t}function u(r){return(r||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")}function p(r){const t=`https://avatar.tgnav.org/small/${r.username.toLowerCase()}.jpg`,n="/images/default.jpg",o="/images/loading.gif",s=`/detail/${r.username.toLowerCase()}/`,a=u(r.title);return`
+      <a href="${s}" class="rec-list-item">
+        <img class="rec-item-avatar" src="${o}" data-src="${t}" alt="${a} Avatar" loading="lazy" onload="if(this.dataset.src && !this.src.includes(this.dataset.src)){const temp=new Image();temp.onload=()=>{this.src=this.dataset.src;};temp.onerror=()=>{this.src='${n}';};temp.src=this.dataset.src;}" onerror="this.onerror=null; this.src='${n}';" />
+        <span class="rec-item-title" title="${a}">${a}</span>
+      </a>
+    `}function d(r,t,n){const o=document.getElementById(t);if(!o||!r||r.length===0)return;const s=n.querySelector(".refresh-icon");s&&(s.style.transform="rotate(360deg)",s.style.transition="transform 0.5s ease-in-out",setTimeout(()=>{s.style.transform="none",s.style.transition="none"},500));const c=f(r).slice(0,10);o.style.opacity="0.3",o.style.transition="opacity 0.2s ease",setTimeout(()=>{o.innerHTML=c.map(e=>p(e)).join(""),o.style.opacity="1"},200)}function h(r=document,t=!0){const n=r.getElementById("promo-grid-container");if(!n||n.querySelector(".promo-card-item"))return;const o=window.adPool||[],s=o.length;if(s<=0)return;let a=parseInt(localStorage.getItem("tgnav-ad-offset")||"0",10);isNaN(a)&&(a=0);const c=[];for(let e=0;e<10;e++){const l=(a+e)%s;c.push(o[l])}if(n.innerHTML=c.map(e=>{const l=e.image?`background: url('${e.image}') no-repeat center center / cover;`:`background: ${e.gradient||"var(--glass-bg)"};`,m=e.image||!e.icon?"":`<i class="${e.icon} promo-card-icon"></i>`,g=e.display==="always"?"always":"hover";let i=e.link||"";return i&&(i.startsWith("http://")||i.startsWith("https://"))&&(i.includes(window.location.hostname)||(i=`/link/?url=${encodeURIComponent(i)}`)),`
+        <a href="${i}" target="_blank" rel="noopener noreferrer" class="promo-card-item display-${g}">
+          <div class="promo-card-banner" style="${l}">
+            ${m}
+            <span class="promo-card-badge">${e.tag||"推荐"}</span>
+            <div class="promo-card-hover-overlay">
+              <h4 class="promo-card-title">${e.title}</h4>
+              <p class="promo-card-desc">${e.desc}</p>
+            </div>
+          </div>
+        </a>
+      `}).join(""),t){const e=(a+1)%s;localStorage.setItem("tgnav-ad-offset",e.toString())}}function y(){if(!document.querySelector(".homepage-container"))return;h(document,!0);const r=document.getElementById("close-promo-btn"),t=document.getElementById("promo-section");r&&t&&(r.onclick=()=>{t.style.opacity="0",t.style.transform="translateY(-10px)",t.style.transition="opacity 0.3s ease, transform 0.3s ease",setTimeout(()=>{t.style.display="none"},300)});const n=document.getElementById("refresh-channels-btn"),o=document.getElementById("refresh-groups-btn"),s=document.getElementById("refresh-robots-btn");n&&(n.onclick=()=>{d(window.cleanChannelsPool,"channels-list-container",n)}),o&&(o.onclick=()=>{d(window.cleanGroupsPool,"groups-list-container",o)}),s&&(s.onclick=()=>{d(window.cleanRobotsPool,"robots-list-container",s)});const a=document.getElementById("home-search-trigger"),c=document.getElementById("search-trigger");a&&c&&(a.onclick=()=>{c.click()})}y();
